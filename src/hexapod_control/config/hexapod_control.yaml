@@ -1,0 +1,23 @@
+hexa_planner:
+  ros__parameters:
+    robot: hexapod            # hexapod | drone  (footprint + flight altitude, see coords.py)
+    node_mode: contour        # contour | hull
+    start_clear_radius: 1.0   # floats must be written as floats (1.0, not 1)
+    waypoint_spacing: 0.0
+    start_x: 0.0
+    start_y: 0.0
+    odom_topic: /odom
+    odom_x: 0.0               # map_T_odom: pose of the hexapod's odom frame in the map/world frame
+    odom_y: 0.0
+    odom_yaw: 0.0
+hexa_controller:
+  ros__parameters:
+    cmd_frame: body           # body (gait menu 1) | gait_world (gait menu 0)
+    v_max: 0.12
+    w_max: 0.6
+    lookahead: 0.35
+    goal_tol: 0.10
+    odom_topic: /odom
+    odom_x: 0.0
+    odom_y: 0.0
+    odom_yaw: 0.0
