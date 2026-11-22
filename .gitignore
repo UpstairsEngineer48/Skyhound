@@ -1,5 +1,76 @@
+# ROS 2 / Colcon
 build/
 install/
 log/
+.colcon/
+
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+*.egg
+dist/
+.eggs/
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# C / C++
+*.o
+*.a
+*.so
+*.out
+*.exe
+
+# IDEs and editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS generated files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Temporary files
+*.tmp
+*.bak
+*.old
+
+# Coverage and testing
+.coverage
+htmlcov/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Model checkpoints and training outputs
+*.pt
+*.pth
+*.onnx
+*.engine
+runs/
+wandb/
+tensorboard/
+
+# Gazebo
+*.bag
+*.db
