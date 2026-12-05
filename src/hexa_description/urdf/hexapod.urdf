@@ -64,7 +64,7 @@
     <child link="Coxa_1"/>
     <origin rpy="1.5708 0 2.3578" xyz="0.067149 0.11215 0.05285"/>
     <axis xyz="0 -1 0"/>
-    <limit effort="5" lower="-1.5708" upper="1.5708" velocity="2"/>
+    <limit effort="20" lower="-1.5708" upper="1.5708" velocity="5"/>
   </joint>
   <link name="Femur_1">
     <inertial>
@@ -88,7 +88,7 @@
     <child link="Femur_1"/>
     <origin rpy="0 0 1.5708" xyz="-0.03075 -0.03075 0.07"/>
     <axis xyz="0 -1 0"/>
-    <limit effort="5" lower="-1.5708" upper="1.5708" velocity="2"/>
+    <limit effort="20" lower="-1.5708" upper="1.5708" velocity="5"/>
   </joint>
   <link name="Tibia_1">
     <inertial>
@@ -112,7 +112,7 @@
     <child link="Tibia_1"/>
     <origin rpy="0 -0.95571 0" xyz="0.011069 -0.00075 0.077211"/>
     <axis xyz="0 -1 0"/>
-    <limit effort="5" lower="-2.0" upper="0.5" velocity="2"/>
+    <limit effort="20" lower="-2.0" upper="0.5" velocity="5"/>
   </joint>
   <!-- Coxa 2 -->
   <link name="Coxa_2">
@@ -137,7 +137,7 @@
     <child link="Coxa_2"/>
     <origin rpy="1.5708 0 1.6011" xyz="0.08925 0 0.05285"/>
     <axis xyz="0 -1 0"/>
-    <limit effort="5" lower="-1.5708" upper="1.5708" velocity="2"/>
+    <limit effort="20" lower="-1.5708" upper="1.5708" velocity="5"/>
   </joint>
   <link name="Femur_2">
     <inertial>
@@ -161,7 +161,7 @@
     <child link="Femur_2"/>
     <origin rpy="0 0 1.5708" xyz="-0.03075 -0.03075 0.07"/>
     <axis xyz="0 -1 0"/>
-    <limit effort="5" lower="-1.5708" upper="1.5708" velocity="2"/>
+    <limit effort="20" lower="-1.5708" upper="1.5708" velocity="5"/>
   </joint>
   <link name="Tibia_2">
     <inertial>
@@ -185,7 +185,7 @@
     <child link="Tibia_2"/>
     <origin rpy="0 -0.79606 0" xyz="0.028338 0.00075 0.07267"/>
     <axis xyz="0 -1 0"/>
-    <limit effort="5" lower="-2.0" upper="0.5" velocity="2"/>
+    <limit effort="20" lower="-2.0" upper="0.5" velocity="5"/>
   </joint>
   <!-- Coxa 3 -->
   <link name="Coxa_3">
@@ -210,7 +210,7 @@
     <child link="Coxa_3"/>
     <origin rpy="1.5708 0 0.80016" xyz="0.067149 -0.11215 0.05585"/>
     <axis xyz="0 -1 0"/>
-    <limit effort="5" lower="-1.5708" upper="1.5708" velocity="2"/>
+    <limit effort="20" lower="-1.5708" upper="1.5708" velocity="5"/>
   </joint>
   <link name="Femur_3">
     <inertial>
@@ -234,7 +234,7 @@
     <child link="Femur_3"/>
     <origin rpy="0 0 1.5708" xyz="-0.03075 -0.03075 0.07"/>
     <axis xyz="0 -1 0"/>
-    <limit effort="5" lower="-1.5708" upper="1.5708" velocity="2"/>
+    <limit effort="20" lower="-1.5708" upper="1.5708" velocity="5"/>
   </joint>
   <link name="Tibia_3">
     <inertial>
@@ -258,7 +258,7 @@
     <child link="Tibia_3"/>
     <origin rpy="0 -0.79606 0" xyz="0.024888 0.00075 0.073923"/>
     <axis xyz="0 -1 0"/>
-    <limit effort="5" lower="-2.0" upper="0.5" velocity="2"/>
+    <limit effort="20" lower="-2.0" upper="0.5" velocity="5"/>
   </joint>
   <!-- Coxa 4 -->
   <link name="Coxa_4">
@@ -283,7 +283,7 @@
     <child link="Coxa_4"/>
     <origin rpy="1.5708 0 -0.7472" xyz="-0.067149 -0.11215 0.05285"/>
     <axis xyz="0 -1 0"/>
-    <limit effort="5" lower="-1.5708" upper="1.5708" velocity="2"/>
+    <limit effort="20" lower="-1.5708" upper="1.5708" velocity="5"/>
   </joint>
   <link name="Femur_4">
     <inertial>
@@ -307,7 +307,7 @@
     <child link="Femur_4"/>
     <origin rpy="0 0 1.5708" xyz="-0.03075 -0.03075 0.07"/>
     <axis xyz="0 -1 0"/>
-    <limit effort="5" lower="-1.5708" upper="1.5708" velocity="2"/>
+    <limit effort="20" lower="-1.5708" upper="1.5708" velocity="5"/>
   </joint>
   <link name="Tibia_4">
     <inertial>
@@ -331,7 +331,7 @@
     <child link="Tibia_4"/>
     <origin rpy="0 -1.087 0" xyz="0.021152 0.00075 0.075077"/>
     <axis xyz="0 -1 0"/>
-    <limit effort="5" lower="-2.0" upper="0.5" velocity="2"/>
+    <limit effort="20" lower="-2.0" upper="0.5" velocity="5"/>
   </joint>
   <!-- Coxa 5 -->
   <link name="Coxa_5">
@@ -356,7 +356,7 @@
     <child link="Coxa_5"/>
     <origin rpy="1.5708 0 -1.5753" xyz="-0.08925 0 0.05285"/>
     <axis xyz="0 -1 0"/>
-    <limit effort="5" lower="-1.5708" upper="1.5708" velocity="2"/>
+    <limit effort="20" lower="-1.5708" upper="1.5708" velocity="5"/>
   </joint>
   <link name="Femur_5">
     <inertial>
@@ -380,7 +380,7 @@
     <child link="Femur_5"/>
     <origin rpy="0 0 1.5708" xyz="-0.03075 -0.03075 0.07"/>
     <axis xyz="0 -1 0"/>
-    <limit effort="5" lower="-1.5708" upper="1.5708" velocity="2"/>
+    <limit effort="20" lower="-1.5708" upper="1.5708" velocity="5"/>
   </joint>
   <link name="Tibia_5">
     <inertial>
@@ -404,7 +404,7 @@
     <child link="Tibia_5"/>
     <origin rpy="0 -0.79606 0" xyz="0.015893 0 0.076364"/>
     <axis xyz="0 -1 0"/>
-    <limit effort="5" lower="-2.0" upper="0.5" velocity="2"/>
+    <limit effort="20" lower="-2.0" upper="0.5" velocity="5"/>
   </joint>
   <!-- Coxa 6 -->
   <link name="Coxa_6">
@@ -429,7 +429,7 @@
     <child link="Coxa_6"/>
     <origin rpy="1.5708 0 -2.5044" xyz="-0.067149 0.11215 0.05285"/>
     <axis xyz="0 -1 0"/>
-    <limit effort="5" lower="-1.5708" upper="1.5708" velocity="2"/>
+    <limit effort="20" lower="-1.5708" upper="1.5708" velocity="5"/>
   </joint>
   <link name="Femur_6">
     <inertial>
@@ -453,7 +453,7 @@
     <child link="Femur_6"/>
     <origin rpy="0 0 1.5708" xyz="-0.03075 -0.03075 0.07"/>
     <axis xyz="0 -1 0"/>
-    <limit effort="5" lower="-1.5708" upper="1.5708" velocity="2"/>
+    <limit effort="20" lower="-1.5708" upper="1.5708" velocity="5"/>
   </joint>
   <link name="Tibia_6">
     <inertial>
@@ -477,7 +477,7 @@
     <child link="Tibia_6"/>
     <origin rpy="0 -1.159 0" xyz="0.013608 -0.00075 0.076804"/>
     <axis xyz="0 -1 0"/>
-    <limit effort="5" lower="-2.0" upper="0.5" velocity="2"/>
+    <limit effort="20" lower="-2.0" upper="0.5" velocity="5"/>
   </joint>
   <!-- Coxa Joint (Base to Coxa) -->
   <transmission name="Joint1_1_tran">

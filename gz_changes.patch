@@ -1,0 +1,13 @@
+diff --git a/gz_ros2_control/src/gz_system.cpp b/gz_ros2_control/src/gz_system.cpp
+index aa273a2..3453932 100644
+--- a/gz_ros2_control/src/gz_system.cpp
++++ b/gz_ros2_control/src/gz_system.cpp
+@@ -267,7 +267,7 @@ bool GazeboSimSystem::initSim(
+ 
+   this->dataPtr->joints_.resize(this->dataPtr->n_dof_);
+ 
+-  constexpr double default_gain = 0.1;
++  constexpr double default_gain = 0.5;
+ 
+   try {
+     this->dataPtr->position_proportional_gain_ = this->nh_->declare_parameter<double>(

@@ -7,7 +7,6 @@ ground in the map frame, merges repeated sightings and publishes the confirmed v
 """
 import json
 import os
-import cv2
 import rclpy
 from rclpy.node import Node
 from rclpy.qos import QoSProfile, DurabilityPolicy, ReliabilityPolicy, qos_profile_sensor_data
@@ -32,6 +31,7 @@ class VictimDetector(Node):
         self.max_tilt = d('max_tilt_deg', 12.0)
         self.save_path = os.path.join(os.path.expanduser(d('save_dir', '~')), 'victims.json')
         self.debug = d('debug', True)
+        self.box_rgb=hc.DRAW_RGB.get(d('box_colour','red'),(255,0,0))   # square around each victim in /debug/victims
         self.tracker = hc.VictimTracker(d('merge_radius', 0.35))
         self.buf, self.cam, self.final, self.sig = hc.PoseBuffer(), None, False, None
 
@@ -64,17 +64,14 @@ class VictimDetector(Node):
         if p[2] < self.min_alt or hc.tilt_deg(R) > self.max_tilt:
             return
         img = hc.image_to_rgb(m)
-        blobs = hc.detect_blobs(img, self.min_area)
-        for name, u, v, _ in blobs:
-            x, y, _, ok = hc.rays_to_ground(self.cam.pixel_ray(u, v), p, R, hc.VICTIM_Z)
+        blobs=hc.detect_blobs(img,self.min_area,boxes=True)
+        for name,u,v,_,_ in blobs:
+            x,y,_,ok=hc.rays_to_ground(self.cam.pixel_ray(u,v),p,R,hc.VICTIM_Z)
             if ok[0]:
-                self.tracker.update(name, float(x[0]), float(y[0]))
+                self.tracker.update(name,float(x[0]),float(y[0]))
         if self.debug:
-            vis = img.copy()
-            for name, u, v, _ in blobs:
-                cv2.circle(vis, (int(u), int(v)), 14, hc.DRAW_RGB[name], 3)
-                cv2.putText(vis, name, (int(u) + 16, int(v)), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (255, 255, 255), 2)
-            self.dbg_pub.publish(hc.to_image_msg(Image(), vis, 'rgb8', m.header.stamp))
+            vis=hc.draw_victims(img.copy(),blobs,self.box_rgb)
+            self.dbg_pub.publish(hc.to_image_msg(Image(),vis,'rgb8',m.header.stamp))
 
     def publish(self):
         vs = self.tracker.confirmed(self.min_obs)

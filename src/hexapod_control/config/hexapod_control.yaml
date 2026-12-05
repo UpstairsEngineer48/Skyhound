@@ -13,7 +13,9 @@ hexa_planner:
 hexa_controller:
   ros__parameters:
     cmd_frame: body           # body (gait menu 1) | gait_world (gait menu 0)
-    v_max: 0.12
+    v_max: 0.30               # RL gait: policy trained to 0.4, Gazebo walks ~20 % above the command (0.3 -> ~0.37). skyhound_mission passes v_max:= over this
+    gait_max_vx: 0.4          # command clip = the policy's trained range (old hand-written gait: 0.15 / 0.10)
+    gait_max_vy: 0.4
     w_max: 0.6
     lookahead: 0.35
     goal_tol: 0.10

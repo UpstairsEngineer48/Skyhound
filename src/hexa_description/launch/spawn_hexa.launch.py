@@ -5,7 +5,7 @@ import os
 import xacro
 from ament_index_python.packages import get_package_share_directory, get_package_prefix
 from launch import LaunchDescription
-from launch.actions import DeclareLaunchArgument, SetEnvironmentVariable, TimerAction, IncludeLaunchDescription
+from launch.actions import DeclareLaunchArgument, SetEnvironmentVariable, TimerAction, IncludeLaunchDescription, OpaqueFunction
 from launch.conditions import IfCondition
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration, PathJoinSubstitution
@@ -32,6 +32,9 @@ def generate_launch_description():
                               description="Gazebo world to spawn into ('multicopter' for the Skyhound world)"),
         DeclareLaunchArgument('camera_prefix', default_value='',
                               description="ROS prefix for the hexapod camera topics, e.g. '/hexa' (keeps /camera/* free for the drone)"),
+        DeclareLaunchArgument('urdf', default_value='hexapod.urdf.xacro',
+                              description="file in hexa_description/urdf. hexapod_rl.urdf.xacro = same robot with box collisions "
+                                          "instead of ~340k-triangle STL collision meshes (much higher Gazebo real-time factor)"),
     ]
     cam = lambda name: [LaunchConfiguration('camera_prefix'), name]
 
@@ -54,17 +57,24 @@ def generate_launch_description():
         mappings={'prefix': 'hexa_', 'config_dir': pkg_rover_share}
     ).toxml()
 
-    # 4) Robot State Publisher
-    rsp_node = Node(
-        package='robot_state_publisher', 
-        executable='robot_state_publisher',
-        name='robot_state_publisher', 
-        output='screen',
-        parameters=[{
-            'use_sim_time': LaunchConfiguration('use_sim_time'),
-            'robot_description': robot_desc,
-        }]
-    )
+    # 4) Robot State Publisher. The xacro is expanded when the launch runs (not when it is parsed) so that
+    #    urdf:=... can pick the file; the spawn below takes the model from this node's /robot_description.
+    def make_rsp(context):
+        desc = xacro.process_file(
+            os.path.join(pkg_rover_share, 'urdf', LaunchConfiguration('urdf').perform(context)),
+            mappings={'prefix': 'hexa_', 'config_dir': pkg_rover_share}
+        ).toxml()
+        return [Node(
+            package='robot_state_publisher',
+            executable='robot_state_publisher',
+            name='robot_state_publisher',
+            output='screen',
+            parameters=[{
+                'use_sim_time': LaunchConfiguration('use_sim_time'),
+                'robot_description': desc,
+            }]
+        )]
+    rsp_node = OpaqueFunction(function=make_rsp)
 
     # 5) Spawn the hexa after a short delay
     spawn_hexa = TimerAction(

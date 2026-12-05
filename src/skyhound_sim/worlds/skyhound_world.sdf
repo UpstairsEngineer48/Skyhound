@@ -502,112 +502,112 @@ You can use the velocity controller and command linear velocity and yaw angular 
           <material><ambient>0 0 1 1</ambient><diffuse>0 0 1 1</diffuse></material></visual>
       </link>
     </model>
-    <model name="bump_1"><static>true</static><pose>11.380 -5.028 -0.735 0 0 0</pose>
+    <model name="bump_1"><static>true</static><pose>11.380 -5.028 -0.7690 0 0 0</pose>
       <link name="l"><collision name="c"><geometry><sphere><radius>0.803</radius></sphere></geometry></collision>
         <visual name="v"><geometry><sphere><radius>0.803</radius></sphere></geometry><material><ambient>0.6 0.62 0.58 1</ambient><diffuse>0.6 0.62 0.58 1</diffuse></material></visual>
       </link>
     </model>
-    <model name="bump_2"><static>true</static><pose>11.162 -1.512 -0.689 0 0 0</pose>
+    <model name="bump_2"><static>true</static><pose>11.162 -1.512 -0.7150 0 0 0</pose>
       <link name="l"><collision name="c"><geometry><sphere><radius>0.741</radius></sphere></geometry></collision>
         <visual name="v"><geometry><sphere><radius>0.741</radius></sphere></geometry><material><ambient>0.6 0.62 0.58 1</ambient><diffuse>0.6 0.62 0.58 1</diffuse></material></visual>
       </link>
     </model>
-    <model name="bump_3"><static>true</static><pose>9.652 1.836 -0.59 0 0 0</pose>
+    <model name="bump_3"><static>true</static><pose>9.652 1.836 -0.6155 0 0 0</pose>
       <link name="l"><collision name="c"><geometry><sphere><radius>0.641</radius></sphere></geometry></collision>
         <visual name="v"><geometry><sphere><radius>0.641</radius></sphere></geometry><material><ambient>0.6 0.62 0.58 1</ambient><diffuse>0.6 0.62 0.58 1</diffuse></material></visual>
       </link>
     </model>
-    <model name="bump_4"><static>true</static><pose>8.960 -2.538 -0.767 0 0 0</pose>
+    <model name="bump_4"><static>true</static><pose>8.960 -2.538 -0.7995 0 0 0</pose>
       <link name="l"><collision name="c"><geometry><sphere><radius>0.832</radius></sphere></geometry></collision>
         <visual name="v"><geometry><sphere><radius>0.832</radius></sphere></geometry><material><ambient>0.6 0.62 0.58 1</ambient><diffuse>0.6 0.62 0.58 1</diffuse></material></visual>
       </link>
     </model>
-    <model name="bump_5"><static>true</static><pose>6.390 -0.026 -0.886 0 0 0</pose>
+    <model name="bump_5"><static>true</static><pose>6.390 -0.026 -0.9110 0 0 0</pose>
       <link name="l"><collision name="c"><geometry><sphere><radius>0.936</radius></sphere></geometry></collision>
         <visual name="v"><geometry><sphere><radius>0.936</radius></sphere></geometry><material><ambient>0.6 0.62 0.58 1</ambient><diffuse>0.6 0.62 0.58 1</diffuse></material></visual>
       </link>
     </model>
-    <model name="bump_6"><static>true</static><pose>4.236 2.442 -0.68 0 0 0</pose>
+    <model name="bump_6"><static>true</static><pose>4.236 2.442 -0.6990 0 0 0</pose>
       <link name="l"><collision name="c"><geometry><sphere><radius>0.718</radius></sphere></geometry></collision>
         <visual name="v"><geometry><sphere><radius>0.718</radius></sphere></geometry><material><ambient>0.6 0.62 0.58 1</ambient><diffuse>0.6 0.62 0.58 1</diffuse></material></visual>
       </link>
     </model>
-    <model name="bump_7"><static>true</static><pose>4.010 -3.848 -0.732 0 0 0</pose>
+    <model name="bump_7"><static>true</static><pose>4.010 -3.848 -0.7520 0 0 0</pose>
       <link name="l"><collision name="c"><geometry><sphere><radius>0.772</radius></sphere></geometry></collision>
         <visual name="v"><geometry><sphere><radius>0.772</radius></sphere></geometry><material><ambient>0.6 0.62 0.58 1</ambient><diffuse>0.6 0.62 0.58 1</diffuse></material></visual>
       </link>
     </model>
-    <model name="bump_8"><static>true</static><pose>12.008 -4.178 -0.668 0 0 0</pose>
+    <model name="bump_8"><static>true</static><pose>12.008 -4.178 -0.6870 0 0 0</pose>
       <link name="l"><collision name="c"><geometry><sphere><radius>0.706</radius></sphere></geometry></collision>
         <visual name="v"><geometry><sphere><radius>0.706</radius></sphere></geometry><material><ambient>0.6 0.62 0.58 1</ambient><diffuse>0.6 0.62 0.58 1</diffuse></material></visual>
       </link>
     </model>
-    <model name="bump_9"><static>true</static><pose>9.126 -1.528 -0.655 0 0 0</pose>
+    <model name="bump_9"><static>true</static><pose>9.126 -1.528 -0.6745 0 0 0</pose>
       <link name="l"><collision name="c"><geometry><sphere><radius>0.694</radius></sphere></geometry></collision>
         <visual name="v"><geometry><sphere><radius>0.694</radius></sphere></geometry><material><ambient>0.6 0.62 0.58 1</ambient><diffuse>0.6 0.62 0.58 1</diffuse></material></visual>
       </link>
     </model>
-    <model name="bump_10"><static>true</static><pose>12.876 0.638 -0.754 0 0 0</pose>
+    <model name="bump_10"><static>true</static><pose>12.876 0.638 -0.7740 0 0 0</pose>
       <link name="l"><collision name="c"><geometry><sphere><radius>0.794</radius></sphere></geometry></collision>
         <visual name="v"><geometry><sphere><radius>0.794</radius></sphere></geometry><material><ambient>0.6 0.62 0.58 1</ambient><diffuse>0.6 0.62 0.58 1</diffuse></material></visual>
       </link>
     </model>
-    <model name="bump_11"><static>true</static><pose>2.710 -3.294 -0.674 0 0 0</pose>
+    <model name="bump_11"><static>true</static><pose>2.710 -3.294 -0.6925 0 0 0</pose>
       <link name="l"><collision name="c"><geometry><sphere><radius>0.711</radius></sphere></geometry></collision>
         <visual name="v"><geometry><sphere><radius>0.711</radius></sphere></geometry><material><ambient>0.6 0.62 0.58 1</ambient><diffuse>0.6 0.62 0.58 1</diffuse></material></visual>
       </link>
     </model>
-    <model name="bump_12"><static>true</static><pose>5.316 -2.408 -0.675 0 0 0</pose>
+    <model name="bump_12"><static>true</static><pose>5.316 -2.408 -0.6950 0 0 0</pose>
       <link name="l"><collision name="c"><geometry><sphere><radius>0.715</radius></sphere></geometry></collision>
         <visual name="v"><geometry><sphere><radius>0.715</radius></sphere></geometry><material><ambient>0.6 0.62 0.58 1</ambient><diffuse>0.6 0.62 0.58 1</diffuse></material></visual>
       </link>
     </model>
-    <model name="bump_13"><static>true</static><pose>7.710 2.684 -0.532 0 0 0</pose>
+    <model name="bump_13"><static>true</static><pose>7.710 2.684 -0.5555 0 0 0</pose>
       <link name="l"><collision name="c"><geometry><sphere><radius>0.579</radius></sphere></geometry></collision>
         <visual name="v"><geometry><sphere><radius>0.579</radius></sphere></geometry><material><ambient>0.6 0.62 0.58 1</ambient><diffuse>0.6 0.62 0.58 1</diffuse></material></visual>
       </link>
     </model>
-    <model name="bump_14"><static>true</static><pose>6.820 3.708 -0.662 0 0 0</pose>
+    <model name="bump_14"><static>true</static><pose>6.820 3.708 -0.6825 0 0 0</pose>
       <link name="l"><collision name="c"><geometry><sphere><radius>0.703</radius></sphere></geometry></collision>
         <visual name="v"><geometry><sphere><radius>0.703</radius></sphere></geometry><material><ambient>0.6 0.62 0.58 1</ambient><diffuse>0.6 0.62 0.58 1</diffuse></material></visual>
       </link>
     </model>
-    <model name="bump_15"><static>true</static><pose>13.172 -3.466 -0.602 0 0 0</pose>
+    <model name="bump_15"><static>true</static><pose>13.172 -3.466 -0.6310 0 0 0</pose>
       <link name="l"><collision name="c"><geometry><sphere><radius>0.66</radius></sphere></geometry></collision>
         <visual name="v"><geometry><sphere><radius>0.66</radius></sphere></geometry><material><ambient>0.6 0.62 0.58 1</ambient><diffuse>0.6 0.62 0.58 1</diffuse></material></visual>
       </link>
     </model>
-    <model name="bump_16"><static>true</static><pose>2.714 -1.912 -0.587 0 0 0</pose>
+    <model name="bump_16"><static>true</static><pose>2.714 -1.912 -0.6110 0 0 0</pose>
       <link name="l"><collision name="c"><geometry><sphere><radius>0.635</radius></sphere></geometry></collision>
         <visual name="v"><geometry><sphere><radius>0.635</radius></sphere></geometry><material><ambient>0.6 0.62 0.58 1</ambient><diffuse>0.6 0.62 0.58 1</diffuse></material></visual>
       </link>
     </model>
-    <model name="bump_17"><static>true</static><pose>13.010 5.016 -0.742 0 0 0</pose>
+    <model name="bump_17"><static>true</static><pose>13.010 5.016 -0.7615 0 0 0</pose>
       <link name="l"><collision name="c"><geometry><sphere><radius>0.781</radius></sphere></geometry></collision>
         <visual name="v"><geometry><sphere><radius>0.781</radius></sphere></geometry><material><ambient>0.6 0.62 0.58 1</ambient><diffuse>0.6 0.62 0.58 1</diffuse></material></visual>
       </link>
     </model>
-    <model name="bump_18"><static>true</static><pose>4.170 -0.094 -0.665 0 0 0</pose>
+    <model name="bump_18"><static>true</static><pose>4.170 -0.094 -0.6850 0 0 0</pose>
       <link name="l"><collision name="c"><geometry><sphere><radius>0.705</radius></sphere></geometry></collision>
         <visual name="v"><geometry><sphere><radius>0.705</radius></sphere></geometry><material><ambient>0.6 0.62 0.58 1</ambient><diffuse>0.6 0.62 0.58 1</diffuse></material></visual>
       </link>
     </model>
-    <model name="bump_19"><static>true</static><pose>4.430 -1.052 -0.694 0 0 0</pose>
+    <model name="bump_19"><static>true</static><pose>4.430 -1.052 -0.7170 0 0 0</pose>
       <link name="l"><collision name="c"><geometry><sphere><radius>0.74</radius></sphere></geometry></collision>
         <visual name="v"><geometry><sphere><radius>0.74</radius></sphere></geometry><material><ambient>0.6 0.62 0.58 1</ambient><diffuse>0.6 0.62 0.58 1</diffuse></material></visual>
       </link>
     </model>
-    <model name="bump_20"><static>true</static><pose>11.382 0.472 -0.544 0 0 0</pose>
+    <model name="bump_20"><static>true</static><pose>11.382 0.472 -0.5665 0 0 0</pose>
       <link name="l"><collision name="c"><geometry><sphere><radius>0.589</radius></sphere></geometry></collision>
         <visual name="v"><geometry><sphere><radius>0.589</radius></sphere></geometry><material><ambient>0.6 0.62 0.58 1</ambient><diffuse>0.6 0.62 0.58 1</diffuse></material></visual>
       </link>
     </model>
-    <model name="bump_21"><static>true</static><pose>15.232 -1.580 -0.522 0 0 0</pose>
+    <model name="bump_21"><static>true</static><pose>15.232 -1.580 -0.5450 0 0 0</pose>
       <link name="l"><collision name="c"><geometry><sphere><radius>0.568</radius></sphere></geometry></collision>
         <visual name="v"><geometry><sphere><radius>0.568</radius></sphere></geometry><material><ambient>0.6 0.62 0.58 1</ambient><diffuse>0.6 0.62 0.58 1</diffuse></material></visual>
       </link>
     </model>
-    <model name="bump_22"><static>true</static><pose>5.150 -3.512 -0.569 0 0 0</pose>
+    <model name="bump_22"><static>true</static><pose>5.150 -3.512 -0.6005 0 0 0</pose>
       <link name="l"><collision name="c"><geometry><sphere><radius>0.632</radius></sphere></geometry></collision>
         <visual name="v"><geometry><sphere><radius>0.632</radius></sphere></geometry><material><ambient>0.6 0.62 0.58 1</ambient><diffuse>0.6 0.62 0.58 1</diffuse></material></visual>
       </link>

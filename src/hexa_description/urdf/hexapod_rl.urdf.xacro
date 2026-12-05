@@ -165,7 +165,7 @@
         <child link="${prefix}Coxa_1"/>
         <origin xyz="0.067149 0.11215 0.05285" rpy="1.5708 0 2.3578"/>
         <axis xyz="0 -1 0"/>
-        <limit lower="-1.5708" upper="1.5708" effort="5" velocity="2"/>
+        <limit lower="-1.5708" upper="1.5708" effort="20" velocity="5"/>
     </joint>
 
 
@@ -195,7 +195,7 @@
         <child link="${prefix}Femur_1"/>
         <origin xyz="-0.03075 -0.03075 0.07" rpy="0 0 1.5708"/>
         <axis xyz="0 -1 0"/>
-        <limit lower="-1.5708" upper="1.5708" effort="5" velocity="2"/>
+        <limit lower="-1.5708" upper="1.5708" effort="20" velocity="5"/>
     </joint>
 
     <link name="${prefix}Tibia_1">
@@ -224,7 +224,7 @@
         <child link="${prefix}Tibia_1"/>
         <origin xyz="0.011069 -0.00075 0.077211" rpy="0 -0.95571 0"/>
         <axis xyz="0 -1 0"/>
-        <limit lower="-2.0" upper="0.5" effort="5" velocity="2"/>
+        <limit lower="-2.0" upper="0.5" effort="20" velocity="5"/>
     </joint>
 
     <!-- Coxa 2 -->
@@ -254,7 +254,7 @@
         <child link="${prefix}Coxa_2"/>
         <origin xyz="0.08925 0 0.05285" rpy="1.5708 0 1.6011"/>
         <axis xyz="0 -1 0"/>
-        <limit lower="-1.5708" upper="1.5708" effort="5" velocity="2"/>
+        <limit lower="-1.5708" upper="1.5708" effort="20" velocity="5"/>
     </joint>
 
     <link name="${prefix}Femur_2">
@@ -283,7 +283,7 @@
         <child link="${prefix}Femur_2"/>
         <origin xyz="-0.03075 -0.03075 0.07" rpy="0 0 1.5708"/>
         <axis xyz="0 -1 0"/>
-        <limit lower="-1.5708" upper="1.5708" effort="5" velocity="2"/>
+        <limit lower="-1.5708" upper="1.5708" effort="20" velocity="5"/>
     </joint>
 
     <link name="${prefix}Tibia_2">
@@ -312,7 +312,7 @@
         <child link="${prefix}Tibia_2"/>
         <origin xyz="0.028338 0.00075 0.07267" rpy="0 -0.79606 0"/>
         <axis xyz="0 -1 0"/>
-        <limit lower="-2.0" upper="0.5" effort="5" velocity="2"/>
+        <limit lower="-2.0" upper="0.5" effort="20" velocity="5"/>
     </joint>
 
     <!-- Coxa 3 -->
@@ -342,7 +342,7 @@
         <child link="${prefix}Coxa_3"/>
         <origin xyz="0.067149 -0.11215 0.05585" rpy="1.5708 0 0.80016"/>
         <axis xyz="0 -1 0"/>
-        <limit lower="-1.5708" upper="1.5708" effort="5" velocity="2"/>
+        <limit lower="-1.5708" upper="1.5708" effort="20" velocity="5"/>
     </joint>
 
     <link name="${prefix}Femur_3">
@@ -371,7 +371,7 @@
         <child link="${prefix}Femur_3"/>
         <origin xyz="-0.03075 -0.03075 0.07" rpy="0 0 1.5708"/>
         <axis xyz="0 -1 0"/>
-        <limit lower="-1.5708" upper="1.5708" effort="5" velocity="2"/>
+        <limit lower="-1.5708" upper="1.5708" effort="20" velocity="5"/>
     </joint>
 
     <link name="${prefix}Tibia_3">
@@ -400,7 +400,7 @@
         <child link="${prefix}Tibia_3"/>
         <origin xyz="0.024888 0.00075 0.073923" rpy="0 -0.79606 0"/>
         <axis xyz="0 -1 0"/>
-        <limit lower="-2.0" upper="0.5" effort="5" velocity="2"/>
+        <limit lower="-2.0" upper="0.5" effort="20" velocity="5"/>
     </joint>
 
     <!-- Coxa 4 -->
@@ -430,7 +430,7 @@
         <child link="${prefix}Coxa_4"/>
         <origin xyz="-0.067149 -0.11215 0.05285" rpy="1.5708 0 -0.7472"/>
         <axis xyz="0 -1 0"/>
-        <limit lower="-1.5708" upper="1.5708" effort="5" velocity="2"/>
+        <limit lower="-1.5708" upper="1.5708" effort="20" velocity="5"/>
     </joint>
 
     <link name="${prefix}Femur_4">
@@ -459,7 +459,7 @@
         <child link="${prefix}Femur_4"/>
         <origin xyz="-0.03075 -0.03075 0.07" rpy="0 0 1.5708"/>
         <axis xyz="0 -1 0"/>
-        <limit lower="-1.5708" upper="1.5708" effort="5" velocity="2"/>
+        <limit lower="-1.5708" upper="1.5708" effort="20" velocity="5"/>
     </joint>
 
     <link name="${prefix}Tibia_4">
@@ -488,7 +488,7 @@
         <child link="${prefix}Tibia_4"/>
         <origin xyz="0.021152 0.00075 0.075077" rpy="0 -1.087 0"/>
         <axis xyz="0 -1 0"/>
-        <limit lower="-2.0" upper="0.5" effort="5" velocity="2"/>
+        <limit lower="-2.0" upper="0.5" effort="20" velocity="5"/>
     </joint>
 
     <!-- Coxa 5 -->
@@ -518,7 +518,7 @@
         <child link="${prefix}Coxa_5"/>
         <origin xyz="-0.08925 0 0.05285" rpy="1.5708 0 -1.5753"/>
         <axis xyz="0 -1 0"/>
-        <limit lower="-1.5708" upper="1.5708" effort="5" velocity="2"/>
+        <limit lower="-1.5708" upper="1.5708" effort="20" velocity="5"/>
     </joint>
 
     <link name="${prefix}Femur_5">
@@ -547,7 +547,7 @@
         <child link="${prefix}Femur_5"/>
         <origin xyz="-0.03075 -0.03075 0.07" rpy="0 0 1.5708"/>
         <axis xyz="0 -1 0"/>
-        <limit lower="-1.5708" upper="1.5708" effort="5" velocity="2"/>
+        <limit lower="-1.5708" upper="1.5708" effort="20" velocity="5"/>
     </joint>
 
     <link name="${prefix}Tibia_5">
@@ -576,7 +576,7 @@
         <child link="${prefix}Tibia_5"/>
         <origin xyz="0.015893 0 0.076364" rpy="0 -0.79606 0"/>
         <axis xyz="0 -1 0"/>
-        <limit lower="-2.0" upper="0.5" effort="5" velocity="2"/>
+        <limit lower="-2.0" upper="0.5" effort="20" velocity="5"/>
     </joint>
 
     <!-- Coxa 6 -->
@@ -605,7 +605,7 @@
         <child link="${prefix}Coxa_6"/>
         <origin xyz="-0.067149 0.11215 0.05285" rpy="1.5708 0 -2.5044"/>
         <axis xyz="0 -1 0"/>
-        <limit lower="-1.5708" upper="1.5708" effort="5" velocity="2"/>
+        <limit lower="-1.5708" upper="1.5708" effort="20" velocity="5"/>
     </joint>
 
     <link name="${prefix}Femur_6">
@@ -633,7 +633,7 @@
         <child link="${prefix}Femur_6"/>
         <origin xyz="-0.03075 -0.03075 0.07" rpy="0 0 1.5708"/>
         <axis xyz="0 -1 0"/>
-        <limit lower="-1.5708" upper="1.5708" effort="5" velocity="2"/>
+        <limit lower="-1.5708" upper="1.5708" effort="20" velocity="5"/>
     </joint>
 
     <link name="${prefix}Tibia_6">
@@ -661,7 +661,7 @@
         <child link="${prefix}Tibia_6"/>
         <origin xyz="0.013608 -0.00075 0.076804" rpy="0 -1.159 0"/>
         <axis xyz="0 -1 0"/>
-        <limit lower="-2.0" upper="0.5" effort="5" velocity="2"/>
+        <limit lower="-2.0" upper="0.5" effort="20" velocity="5"/>
     </joint>
 
     <!-- ========================================== -->

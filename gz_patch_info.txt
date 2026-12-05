@@ -1,0 +1,28 @@
+origin	https://github.com/ros-controls/gz_ros2_control (fetch)
+origin	https://github.com/ros-controls/gz_ros2_control (push)
+commit fdd7ab94f318e9ed118e0038390e14430c4465d6
+Author: Dhruv Patel <dhruvpatel2991998@gmail.com>
+Date:   Fri Nov 20 10:31:05 2026 +0100
+
+    Use stream logging for the remaining Entity log sites (backport #1011) (#1014)
+    
+    gz::sim::Entity is uint64_t, which is `unsigned long long` on macOS, so
+    the two remaining printf-style log calls with %lu fail under
+    -Werror=format with Apple clang:
+    
+      format specifies type 'unsigned long' but the argument has type
+      'Entity' (aka 'unsigned long long') [-Werror,-Wformat]
+    
+    Backport of #1011 to humble. The automatic backport (#1013) conflicted
+    on the model check, whose text differs on humble; this keeps humble's
+    "gz_ros2_control" wording in the stream form.
+    
+    Tested on macOS 27 (arm64), Apple clang 21.0.0 (clang-2100.3.34.2), with
+    both humble log calls compiled against rclcpp 28 under -Werror=format:
+    the old calls fail with the error above, the stream versions compile
+    cleanly.
+    
+    (cherry picked from commit 5bd7d79)
+    
+    Signed-off-by: Dhruv Patel <dhruvpatel2991998@gmail.com>
+    Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>

@@ -29,6 +29,7 @@ setup(
             'planner=hexacopter_control.planner:main',
             'follower=hexacopter_control.follower:main',
             'hold=hexacopter_control.hold:main',
+            'robot_markers=hexacopter_control.robot_markers:main',
         ],
     },
 )

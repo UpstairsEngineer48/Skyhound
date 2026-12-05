@@ -2,6 +2,7 @@ import os
 from ament_index_python.packages import get_package_share_directory, get_package_prefix, PackageNotFoundError
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, ExecuteProcess
+from launch.conditions import IfCondition, UnlessCondition
 from launch.substitutions import LaunchConfiguration, PathJoinSubstitution
 from launch_ros.actions import Node
 
@@ -16,11 +17,21 @@ def generate_launch_description():
         plg+=':'+get_package_prefix('hexa_description')+'/lib:/usr/lib/x86_64-linux-gnu/ign-gazebo-6/plugins'
     except PackageNotFoundError:
         pass
-    env={'IGN_GAZEBO_RESOURCE_PATH':res,'IGN_GAZEBO_PLUGIN_PATH':plg}
+    sp=os.environ.get('IGN_GAZEBO_SYSTEM_PLUGIN_PATH','')
+    try:   # patched gz_ros2_control (gain 0.5, tools/setup_patched_plugin.sh): its lib dir goes FIRST so it beats the apt plugin
+        sp=get_package_prefix('gz_ros2_control')+'/lib'+(':'+sp if sp else '')
+    except PackageNotFoundError:
+        pass
+    env={'IGN_GAZEBO_RESOURCE_PATH':res,'IGN_GAZEBO_PLUGIN_PATH':plg,'IGN_GAZEBO_SYSTEM_PLUGIN_PATH':sp}
     world=DeclareLaunchArgument('world',default_value='hexacopter.sdf',
                                 description='file in skyhound_sim/worlds (skyhound_world.sdf = drone + hexapod physics)')
-    sim=ExecuteProcess(cmd=['ign','gazebo','-r',PathJoinSubstitution([worlds,LaunchConfiguration('world')])],
-                       additional_env=env,output='screen')
+    gui=DeclareLaunchArgument('gui',default_value='true',
+                              description='false: run the Gazebo SERVER only (no Gazebo window) - noticeably higher real-time factor; use RViz to watch')
+    wpath=PathJoinSubstitution([worlds,LaunchConfiguration('world')])
+    sim=ExecuteProcess(cmd=['ign','gazebo','-r',wpath],additional_env=env,output='screen',
+                       condition=IfCondition(LaunchConfiguration('gui')))
+    sim_server=ExecuteProcess(cmd=['ign','gazebo','-r','-s',wpath],additional_env=env,output='screen',
+                              condition=UnlessCondition(LaunchConfiguration('gui')))
     cam='/world/multicopter/model/X4/link/base_link/sensor/camera_down'
     args=['/X4/gazebo/command/twist@geometry_msgs/msg/Twist]ignition.msgs.Twist',
         '/X4/enable@std_msgs/msg/Bool]ignition.msgs.Boolean',
@@ -29,4 +40,4 @@ def generate_launch_description():
         cam+'/camera_info@sensor_msgs/msg/CameraInfo[ignition.msgs.CameraInfo']
     remaps=[(cam+'/image','/camera/image_raw'),(cam+'/camera_info','/camera/camera_info')]
     br=Node(package='ros_ign_bridge',executable='parameter_bridge',arguments=args,remappings=remaps,output='screen')
-    return LaunchDescription([world,sim,br])
+    return LaunchDescription([world,gui,sim,sim_server,br])

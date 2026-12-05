@@ -101,8 +101,8 @@ Visualization Manager:
         Reliability Policy: Reliable
         Value: /drone/trail
     - Class: rviz_default_plugins/Pose
-      Name: Drone
-      Enabled: true
+      Name: Drone (old arrow, replaced by Robots)
+      Enabled: false
       Alpha: 1
       Color: 255; 25; 0
       Head Length: 0.3
@@ -157,9 +157,19 @@ Visualization Manager:
         History Policy: Keep Last
         Reliability Policy: Reliable
         Value: /hexa/path
-    - Class: rviz_default_plugins/Odometry
-      Name: Hexapod
+    - Class: rviz_default_plugins/MarkerArray
+      Name: Robots (drone = cyan, hexapod = magenta)
       Enabled: true
+      Namespaces: {}
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /viz/robots
+    - Class: rviz_default_plugins/Odometry
+      Name: Hexapod (old arrow, replaced by Robots)
+      Enabled: false
       Angle Tolerance: 0.1
       Keep: 1
       Position Tolerance: 0.1
@@ -171,7 +181,7 @@ Visualization Manager:
         History Policy: Keep Last
         Reliability Policy: Reliable
         Value: /odom
-      Value: true
+      Value: false
     - Class: rviz_default_plugins/Image
       Name: Camera
       Enabled: true

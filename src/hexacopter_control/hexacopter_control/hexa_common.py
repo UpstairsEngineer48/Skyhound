@@ -135,9 +135,9 @@ def obstacle_mask(rgb):
     return colour_mask(cv2.cvtColor(rgb, cv2.COLOR_RGB2HSV), 'obstacle')
 
 
-def detect_blobs(rgb, min_area=250, border=4):
+def detect_blobs(rgb, min_area=250, border=4, boxes=False):
     """Coloured victim blobs -> [(name, u, v, area)]. Blobs cut by the image border are dropped
-    (their centroid would be biased)."""
+    (their centroid would be biased). boxes=True appends the pixel bounding box (x, y, w, h) as a 5th element."""
     hsv = cv2.cvtColor(rgb, cv2.COLOR_RGB2HSV)
     H, W = rgb.shape[:2]
     out, k = [], np.ones((5, 5), np.uint8)
@@ -152,7 +152,8 @@ def detect_blobs(rgb, min_area=250, border=4):
             if x <= border or y <= border or x + w >= W - border or y + h >= H - border:
                 continue
             M = cv2.moments(c)
-            out.append((name, M['m10'] / M['m00'], M['m01'] / M['m00'], a))
+            r=(name,M['m10']/M['m00'],M['m01']/M['m00'],a)
+            out.append(r+((x,y,w,h),) if boxes else r)
     return out
 
 
@@ -402,3 +403,64 @@ class PathTracker:
             if sp > self.vc:
                 v *= self.vc / sp
         return v, False, xt
+
+
+# --------------------------------------------------------------------------- debug overlays + robot markers (ROS-free)
+def draw_victims(vis,blobs,box_rgb=(255,0,0),pad=10,scale=1.5,thick=4):
+    """In-place overlay on an RGB image. blobs = detect_blobs(..., boxes=True).
+    Each victim gets a square (default red) around it and a big label with the detected colour in capitals,
+    on a black chip with a swatch of that colour so it stays readable on any floor."""
+    H,W=vis.shape[:2]
+    font=cv2.FONT_HERSHEY_SIMPLEX
+    for name,u,v,_,(x,y,w,h) in blobs:
+        side=max(w,h)+2*pad
+        x0=int(max(0,min(W-side,x+w/2-side/2)))
+        y0=int(max(0,min(H-side,y+h/2-side/2)))
+        x1,y1=int(min(W-1,x0+side)),int(min(H-1,y0+side))
+        cv2.rectangle(vis,(x0-2,y0-2),(x1+2,y1+2),(255,255,255),1)
+        cv2.rectangle(vis,(x0,y0),(x1,y1),box_rgb,3)
+        txt=name.upper()
+        (tw,th),base=cv2.getTextSize(txt,font,scale,thick)
+        sw=th+base                                   # swatch is as tall as the text
+        cw,ch=tw+sw+3*8,th+base+2*8                  # chip size
+        cx=int(max(0,min(W-cw,x0)))
+        cy=y0-ch-2
+        if cy<0:                                     # no room above -> below the square
+            cy=min(H-ch,y1+2)
+        cv2.rectangle(vis,(cx,cy),(cx+cw,cy+ch),(0,0,0),-1)
+        cv2.rectangle(vis,(cx+8,cy+8),(cx+8+sw,cy+8+sw),DRAW_RGB[name],-1)
+        cv2.rectangle(vis,(cx+8,cy+8),(cx+8+sw,cy+8+sw),(255,255,255),1)
+        cv2.putText(vis,txt,(cx+2*8+sw,cy+8+th),font,scale,(255,255,255),thick,cv2.LINE_AA)
+    return vis
+
+
+class VelEstimator:
+    """Smooth planar velocity from poses: finite difference over a sliding `window` s (no filter state to tune).
+    add(t,x,y) with t in seconds (sim time if the stamps are sim stamps); vel() -> (vx,vy), (0,0) until the window is half full."""
+    def __init__(s,window=0.4):
+        s.w=window
+        s.h=deque()
+
+    def add(s,t,x,y):
+        if s.h and t<s.h[-1][0]:                     # clock went backwards (sim reset) -> start over
+            s.h.clear()
+        s.h.append((t,x,y))
+        while len(s.h)>2 and t-s.h[1][0]>=s.w:
+            s.h.popleft()
+
+    def vel(s):
+        if len(s.h)<2:
+            return 0.0,0.0
+        t0,x0,y0=s.h[0]
+        t1,x1,y1=s.h[-1]
+        dt=t1-t0
+        if dt<0.5*s.w:
+            return 0.0,0.0
+        return (x1-x0)/dt,(y1-y0)/dt
+
+
+def arrow_len(speed,gain,min_len,max_len,min_speed=0.05):
+    """Arrow length [m] for a speed [m/s]: 0 (= no arrow) when practically stopped, else gain*speed kept inside [min_len, max_len]."""
+    if speed<min_speed:
+        return 0.0
+    return float(min(max_len,max(min_len,gain*speed)))

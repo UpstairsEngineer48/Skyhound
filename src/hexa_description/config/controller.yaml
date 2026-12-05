@@ -1,3 +1,5 @@
+# NOTE (tuning): position_proportional_gain can NOT be set here (plugin 0.7.21 reads it before this file is loaded).
+# NOTE (tuning): the gain is patched into a source build of gz_ros2_control, see tools/setup_patched_plugin.sh
 controller_manager:
   ros__parameters:
     update_rate: 100

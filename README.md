@@ -165,3 +165,7 @@ ros2 launch skyhound_sim full_mission.launch.py
 ```
 Packages: `hexacopter_control` (sweep, mapper, detector, A*, follower, hold), `hexapod_control` (gait nodes, shortest-path
 planner, waypoint controller, mission glue), `skyhound_sim` (worlds, launch, RViz), `*_description` (models).
+
+---
+**Hexapod RL tuning:** see `HEXAPOD_TUNING_CHANGES.md` (what was changed in the Gazebo model and why) and `INTEGRATION_NOTES_RL.md` (how to switch the mission to the RL gait). One-time: `bash tools/setup_patched_plugin.sh`.
+Mission gait menu: `ros2 launch skyhound_sim skyhound_mission.launch.py gait:=3` (1 tripod, 2 ripple, 3 rl = default).

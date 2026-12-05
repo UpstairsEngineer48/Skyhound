@@ -17,7 +17,7 @@ OVERLAP=0.2
 CAM_DZ=0.08
 CAM_DX=0.20               # camera sits 0.2 m ahead of base_link (model.sdf)
 AREA=(2.0,-5.6,15.6,5.6)  # region the camera footprint must cover: x0,y0,x1,y1 (world covers x~2.7-15.3, y~+-5.5)
-VMAX=0.8 if SWEEP else 1.5
+VMAX=1.1 if SWEEP else 1.5   # sweep speed cap m/s; images corrupt at 1.2 and 1.5 (was 0.8)
 LATCH=QoSProfile(depth=1,durability=DurabilityPolicy.TRANSIENT_LOCAL,reliability=ReliabilityPolicy.RELIABLE)
 
 def swath(alt,fov,cam_dz=CAM_DZ):
