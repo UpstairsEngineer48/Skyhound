@@ -6,7 +6,7 @@ finds coloured victim markers, plans a tour through them with A*, and flies that
 
 ## Demo
 
-[![Autonomous hexacopter mapping and victim search demo](https://img.youtube.com/vi/8iAXApqemwE/maxresdefault.jpg)](https://www.youtube.com/watch?v=8iAXApqemwE)
+[![Autonomous hexacopter mapping and victim search demo](https://img.youtube.com/vi/xn3SIq1ocgI/maxresdefault.jpg)](https://youtu.be/xn3SIq1ocgI)
 
 Click the thumbnail to watch the full mission: sweep, map building, victim detection, A* planning and path following.
 
